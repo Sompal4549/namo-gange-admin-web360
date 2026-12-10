@@ -1,5 +1,6 @@
 "use client";
 
+import { staticFetch } from "@/lib/api";
 import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import Swal from "sweetalert2";

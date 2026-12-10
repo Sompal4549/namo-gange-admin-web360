@@ -198,150 +198,9 @@ export default function LoginPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    // Static demo: the demo admin is always signed in — go straight in.
     router.push("/");
-    return;
-    setError("");
-    setIsSubmitting(true);
-
-    try {
-      if (step === "credentials") {
-        const result = await dispatch(loginAdmin({ email, password })).unwrap();
-
-        if (result.requiresTwoFactor) {
-          setTempToken(result.tempToken || "");
-          setStep("totp");
-          showToast("info", "Please enter 6-digit code from Microsoft Authenticator");
-          return;
-        }
-
-        if (result.user.userType !== "INTERNAL") {
-          const msg = "This portal is for Namo Gange Trust staff accounts only.";
-          setError(msg);
-          showToast("error", msg);
-          return;
-        }
-
-        dispatch(
-          setCredentials({
-            admin: result.user,
-            accessToken: result.accessToken,
-            refreshToken: result.refreshToken,
-          }),
-        );
-        if (typeof document !== "undefined") {
-          document.cookie = `ng_admin_token=${encodeURIComponent(result.accessToken)}; path=/; max-age=604800; SameSite=Lax`;
-        }
-
-        if (result.twoFactorSetupRequired) {
-          const setup = await authApi.setupTwoFactor();
-          setSecret(setup.secret);
-          setProvisioningUri(setup.provisioningUri);
-          setStep("2fa-setup");
-
-          Swal.fire({
-            title: "Setup Two-Factor Authentication",
-            text: "Scan the QR code with Microsoft Authenticator to secure your account.",
-            icon: "info",
-            confirmButtonColor: "#0b2a6b",
-            confirmButtonText: "I'm Ready to Scan",
-          });
-          return;
-        }
-
-        showToast("success", `Welcome back, ${result.user.name}!`);
-        router.push("/");
-        return;
-      }
-
-      if (step === "totp") {
-        if (!totpCode || totpCode.length !== 6) {
-          const msg = "Please enter a valid 6-digit code from Microsoft Authenticator.";
-          setError(msg);
-          showToast("error", msg);
-          return;
-        }
-
-        let res: (Partial<LoginResult> & VerifyTwoFactorResponse) | undefined;
-        if (tempToken) {
-          res = await dispatch(verifyTwoFactor({ totpCode, tempToken })).unwrap();
-        } else {
-          res = await dispatch(loginAdmin({ email, password, totpCode })).unwrap();
-        }
-
-        const data = res;
-        if (data && data.accessToken && data.admin) {
-          dispatch(
-            setCredentials({
-              admin: {
-                id: data.admin.id || data.admin._id || "",
-                name: data.admin.name,
-                email: data.admin.email,
-                phone: data.admin.phone || "",
-                avatarUrl: data.admin.avatarUrl || undefined,
-                userType: "INTERNAL",
-                roleSlug: data.admin.roleName || (data.admin.role === "superadmin" ? "SUPER_ADMIN" : "EXPO_ADMIN"),
-                permissions: ["*"],
-              },
-              accessToken: data.accessToken,
-              refreshToken: data.refreshToken || "",
-            }),
-          );
-          if (typeof document !== "undefined") {
-            document.cookie = `ng_admin_token=${encodeURIComponent(data.accessToken)}; path=/; max-age=604800; SameSite=Lax`;
-          }
-          showToast("success", "2FA Verified! Logging in...");
-          router.push("/");
-          return;
-        }
-
-        if (data && data.requiresTwoFactor) {
-          const msg = "Invalid 2FA code. Please check Microsoft Authenticator.";
-          setError(msg);
-          showToast("error", msg);
-          return;
-        }
-      }
-    } catch (err) {
-      if (
-        err instanceof ApiRequestError &&
-        (err.message.includes("Two-factor") || err.message.includes("2FA"))
-      ) {
-        setStep("totp");
-        setError("");
-        showToast("info", "Please enter your 2FA code");
-        return;
-      }
-
-      // 429 — Too Many Login Attempts → show prominent lock alert
-      if (err instanceof ApiRequestError && err.status === 429) {
-        const lockMsg = "Account temporarily locked. Too many failed login attempts. Please try again in 15 minutes.";
-        setError(lockMsg);
-        Swal.fire({
-          title: "🔒 Account Locked",
-          html: `<p style="font-size:0.95rem;">Too many incorrect password attempts.<br/><br/>Your account has been <strong style="color:#ef4444;">temporarily deactivated</strong> for <strong>15 minutes</strong>.<br/><br/>Please wait and try again later.</p>`,
-          icon: "error",
-          confirmButtonColor: "#0b2a6b",
-          confirmButtonText: "OK, I'll wait",
-          showClass: { popup: "animate__animated animate__shakeX" },
-        });
-        return;
-      }
-
-      const rawMsg = typeof err === "string" ? err : (err instanceof Error ? err.message : "");
-      const isNetworkErr =
-        (err instanceof ApiRequestError && err.status === 0) ||
-        (typeof rawMsg === "string" && (rawMsg.includes("Cannot connect") || rawMsg.includes("Failed to fetch")));
-
-      const msg = isNetworkErr
-        ? "Unable to connect to backend server. Please verify the backend service is running."
-        : (rawMsg || (err instanceof ApiRequestError ? err.message : "Invalid credentials. Please try again."));
-      setError(msg);
-      showToast("error", msg);
-    } finally {
-      setIsSubmitting(false);
-    }
   };
-
   /* =========================================================
      CONFIRM 2FA SETUP
   ========================================================= */
@@ -350,31 +209,7 @@ export default function LoginPage() {
     e.preventDefault();
     setBackupCodes(["1234-5678", "8765-4321", "9988-7766", "4433-2211"]);
     setStep("backup-codes");
-    return;
-    setError("");
-    setIsSubmitting(true);
-
-    try {
-      const result = await authApi.confirmTwoFactor(setupCode);
-      setBackupCodes(result.backupCodes);
-      setStep("backup-codes");
-
-      Swal.fire({
-        title: "2FA Activated Successfully!",
-        text: "Microsoft Authenticator is now linked to your account. Please save your backup codes.",
-        icon: "success",
-        confirmButtonColor: "#0b2a6b",
-        confirmButtonText: "View Backup Codes",
-      });
-    } catch (err) {
-      const msg = err instanceof ApiRequestError ? err.message : "Could not verify that code. Please try again.";
-      setError(msg);
-      showToast("error", msg);
-    } finally {
-      setIsSubmitting(false);
-    }
   };
-
   /* =========================================================
      COPY SECRET
   ========================================================= */
@@ -399,24 +234,7 @@ export default function LoginPage() {
     e.preventDefault();
     setStep("forgot-password-sent");
     setIsSubmitting(false);
-    return;
-    setError("");
-    setIsSubmitting(true);
-
-    try {
-      // the link to set a new password goes to the account's own email (never shown here)
-      await authApi.forgotPassword(forgotEmail);
-      setStep("forgot-password-sent");
-      showToast("success", "If this account exists, a link has been sent to its email address.");
-    } catch (err) {
-      const msg = err instanceof ApiRequestError ? err.message : "Something went wrong. Please try again.";
-      setError(msg);
-      showToast("error", msg);
-    } finally {
-      setIsSubmitting(false);
-    }
   };
-
   const handleResetPassword = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import { DotLottieReact } from "@lottiefiles/dotlottie-react";
+import { staticFetch } from "@/lib/api";
 
 const AVATAR_SRC = "/avatar-lottie.lottie";
 
@@ -19,7 +20,7 @@ const loadAvatarData = () => {
         return data;
       });
   }
-  return avatarData;
+  return avatarData as Promise<ArrayBuffer | null>;
 };
 
 export default function LottieAvatar({ style }: { style?: CSSProperties }) {
