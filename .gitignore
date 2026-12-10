@@ -1,0 +1,25 @@
+# dependencies
+/node_modules
+
+# next.js build output
+/.next/
+/out/
+
+# production / misc
+/dist
+build
+
+# env files (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# logs & editor files
+*.log
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
