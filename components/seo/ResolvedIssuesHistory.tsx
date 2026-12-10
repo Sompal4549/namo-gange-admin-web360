@@ -135,26 +135,26 @@ function getImageCandidates(imageSrc: string, route?: string): string[] {
   }
 
   if (baseName.includes("logo-original")) {
-    list.push("/images/logo-original.webp");
-    list.push("https://namogange.in/images/logo-original.webp");
+    list.push("/namo-gange-logo.png");
+    list.push("https://namogange.in/namo-gange-logo.png");
   }
 
   if (baseName.includes("hero")) {
     const routePrefix = route && route !== "/" ? route.replace(/^\//, "") : "about-us";
     list.push(`/images/${routePrefix}/hero.webp`);
     list.push(`https://namogange.in/images/${routePrefix}/hero.webp`);
-    list.push("/images/about-us/hero.webp");
+    list.push("/images/about-about.jpg");
   }
 
   if (baseName.includes("transport")) {
-    list.push("/images/services/essential/transportation.webp");
-    list.push("https://namogange.in/images/services/essential/transportation.webp");
-    list.push("/images/home/services/panels/transport.webp");
+    list.push("/images/gallery-g1.jpg");
+    list.push("https://namogange.in/images/gallery-g1.jpg");
+    list.push("/images/ganga-scene.jpg");
   }
 
   if (baseName.includes("cat-advance-planning")) {
-    list.push("/images/resources/cat-advance-planning.png");
-    list.push("https://namogange.in/images/resources/cat-advance-planning.png");
+    list.push("/images/mission-banner.jpg");
+    list.push("https://namogange.in/images/mission-banner.jpg");
   }
 
   return Array.from(new Set(list));

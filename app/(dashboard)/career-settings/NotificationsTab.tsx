@@ -33,7 +33,7 @@ export default function NotificationsTab({
         <div 
           className="flex-1 bg-white rounded-[6px] border border-[#E1E6EC] overflow-hidden relative bg-no-repeat"
           style={{
-            backgroundImage: "url('/notification.png')",
+            backgroundImage: "url('/images/people-6.jpg')",
             backgroundPosition: "right center",
             backgroundSize: "contain",
           }}
@@ -179,7 +179,7 @@ export default function NotificationsTab({
             </div>
             
             <div className="mb-[8px] rounded-[4px] overflow-hidden h-[80px]">
-              <img src="/assets/email-banner.png" alt="Banner" className="w-full h-full object-cover object-center" />
+              <img src="/images/mission-banner.jpg" alt="Banner" className="w-full h-full object-cover object-center" />
             </div>
 
             <div className="text-[8.5px] font-medium text-[#172762] leading-[1.6] space-y-[6px]">

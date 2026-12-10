@@ -86,7 +86,7 @@ export default function AIEligibilityTab({
         <div 
           className="flex-1 bg-white rounded-[6px] border border-[#E1E6EC] overflow-hidden relative bg-no-repeat"
           style={{
-            backgroundImage: "url('/apli_f.png')",
+            backgroundImage: "url('/images/people-1.jpg')",
             backgroundPosition: "right center",
             backgroundSize: "contain",
           }}

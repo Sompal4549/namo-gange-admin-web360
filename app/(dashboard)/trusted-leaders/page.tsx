@@ -408,7 +408,7 @@ export default function TrustedLeadersPage() {
       name: "Industry Partner 1",
       category: "TRUSTED BY INDUSTRY LEADERS",
       order: 1,
-      image: "/partners/logo1.png",
+      image: "/namo-gange-frontend-logo.png",
       imageAlt: "Industry Partner 1 Logo",
       status: "Published" as const,
       updatedAt: "12 Sept 2026, 4:22 PM",
@@ -534,7 +534,7 @@ export default function TrustedLeadersPage() {
     setFormCategory(defaultCat);
     const existingCount = allPartnersList.filter((x) => x.category === defaultCat).length;
     setFormOrder(existingCount + 1);
-    setFormLogo("/partners/logo1.png");
+    setFormLogo("/namo-gange-frontend-logo.png");
     setFormAltText("Brand Partner Logo");
     setFormStatus("Published");
     setFormFileSize("35.0 KB");
@@ -560,7 +560,7 @@ export default function TrustedLeadersPage() {
 
     const activeAdmin = loggedInAdminName;
     const finalName = formName.trim() || "Brand Partner";
-    const finalLogo = formLogo.trim() || "/partners/logo1.png";
+    const finalLogo = formLogo.trim() || "/namo-gange-frontend-logo.png";
     const finalAlt = formAltText.trim() || `${finalName} Brand Logo`;
     const finalOrder = Number(formOrder) || (editingItem ? editingItem.order : allPartnersList.length + 1);
     const timeNow = formatTimestamp();

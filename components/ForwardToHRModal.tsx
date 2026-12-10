@@ -140,7 +140,7 @@ export default function ForwardToHRModal({ isOpen, onClose, candidate, onSubmit 
           {/* Specific area for f_w_h.png on the right */}
           <div
             className="absolute top-0 right-0 h-full w-[350px] bg-contain bg-right bg-no-repeat pointer-events-none"
-            style={{ backgroundImage: "url('/f_w_h.png')" }}
+            style={{ backgroundImage: "url('/images/people-3.jpg')" }}
           ></div>
 
           <div className="flex items-center p-[12px] px-[16px] relative z-10">

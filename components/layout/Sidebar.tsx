@@ -341,7 +341,7 @@ function SidebarContent({
                 relative
                 z-[1]
                 h-full
-                max-h-[52px] rounded-[10px] bg-white/95 px-3 py-1.5
+                max-h-[46px]
                 w-auto
                 max-w-full
                 object-contain

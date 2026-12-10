@@ -25,7 +25,7 @@ import { PageHeader, PanelHeader, mutedText, outlineBtn, panel, primaryBtn, ring
  */
 
 // The built-in picture the website shows while no avatar is uploaded
-const DEFAULT_AVATAR = "/images/chatbot/namo-avatar-namaste.webp";
+const DEFAULT_AVATAR = "/images/people-1.jpg";
 // "Hear this voice" lines until the backend sends the AI Training greeting
 const SAMPLE_HI = "नमो गंगे नमस्कार। मैं सौम्या, आपकी मोक्ष साथी। मोक्ष वॉयेज की ओर से आपका स्वागत करती हूँ।";
 const SAMPLE_EN = "Namo Gange Namaskar. I'm Ganga, your Namo Gange Saathi. Welcome to Namo Gange Trust. How may I address you?";
@@ -190,10 +190,10 @@ function ChatWindowPreview({ background, name, nameHi, avatar }: { background: C
       <div className={`relative h-[190px] overflow-hidden ${white ? "bg-white" : "bg-[linear-gradient(#fdf7ec,#f7ead3)]"}`}>
         {!white && (
           <div aria-hidden className="pointer-events-none absolute inset-0">
-            <div className="absolute -top-8 -left-10 h-28 w-28 bg-contain bg-no-repeat opacity-35" style={{ backgroundImage: "url(/images/chatbot/mandala.svg)" }} />
-            <div className="absolute top-0 right-0 h-[46px] w-[48%] bg-contain bg-right-top bg-no-repeat opacity-75" style={{ backgroundImage: "url(/images/chatbot/temple-top.svg)" }} />
+            <div className="absolute -top-8 -left-10 h-28 w-28 bg-contain bg-no-repeat opacity-35" style={{ backgroundImage: "url(/chatbot/mandala.svg)" }} />
+            <div className="absolute top-0 right-0 h-[46px] w-[48%] bg-contain bg-right-top bg-no-repeat opacity-75" style={{ backgroundImage: "url(/chatbot/temple-top.svg)" }} />
             <span className="absolute top-[30%] left-1/2 -translate-x-1/2 -translate-y-1/2 text-[90px] leading-none text-[#c99a4a] opacity-[0.07] select-none">ॐ</span>
-            <div className="absolute inset-x-0 bottom-0 h-[62%] bg-bottom bg-no-repeat [background-size:100%_auto]" style={{ backgroundImage: "url(/images/chatbot/bg.svg)" }} />
+            <div className="absolute inset-x-0 bottom-0 h-[62%] bg-bottom bg-no-repeat [background-size:100%_auto]" style={{ backgroundImage: "url(/chatbot/bg.svg)" }} />
           </div>
         )}
         <div className="relative space-y-[6px] px-[9px] pt-[6px]">

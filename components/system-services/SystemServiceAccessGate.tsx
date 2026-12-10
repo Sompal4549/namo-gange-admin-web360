@@ -121,7 +121,7 @@ export default function SystemServiceAccessGate({ onGranted }: Props) {
       className="relative min-h-[calc(100vh-64px)] overflow-hidden bg-[#f8edda] px-4 py-6 text-slate-900 sm:px-6"
     >
       {/* EXACT LOGIN BACKGROUND IMAGE */}
-      <div className="pointer-events-none absolute inset-0 bg-[url('/assets/login/loginnew.png')] bg-cover bg-center bg-no-repeat" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 bg-[url('/assets/login/namo-gange-login-bg.png')] bg-cover bg-center bg-no-repeat" aria-hidden="true" />
 
       <div className="relative mx-auto grid max-w-[1100px] items-center gap-8 lg:min-h-[calc(100vh-96px)] lg:grid-cols-[.8fr_1.2fr] xl:gap-12">
         {/* LEFT ASIDE */}

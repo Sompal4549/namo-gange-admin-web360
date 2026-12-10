@@ -521,7 +521,7 @@ export default function CareerDashboardPage() {
             {/* PROMO PANEL */}
             <div className="border border-[#e7e7e3] bg-white p-[12px]">
               <div className="relative h-[100px] w-full overflow-hidden rounded-[6px]">
-                <Image src="/career.png" alt="People, Ideas, Partnerships for a Greener Tomorrow" fill className="object-cover" />
+                <Image src="/images/people-5.jpg" alt="People, Ideas, Partnerships for a Greener Tomorrow" fill className="object-cover" />
               </div>
 
               <div className="mt-[9px] flex items-start gap-[8px] rounded-[6px] bg-[#eef6f1] p-[9px]">

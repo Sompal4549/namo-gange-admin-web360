@@ -1028,7 +1028,7 @@ export default function MessageTemplatesManager({
         <div className="flex flex-col md:flex-row items-stretch gap-[12px] shrink-0">
           <div
             className="flex-1 min-h-[90px] bg-white rounded-[7px] border border-[#e8e5df] overflow-hidden relative bg-no-repeat"
-            style={{ backgroundImage: "url('/apli_f.png')", backgroundPosition: "right center", backgroundSize: "contain", ...ringShadow }}
+            style={{ backgroundImage: "url('/images/people-1.jpg')", backgroundPosition: "right center", backgroundSize: "contain", ...ringShadow }}
           >
             <div className="flex items-center gap-[12px] relative z-10 w-full h-full py-[10px] px-[16px] bg-gradient-to-r from-white via-white/95 to-transparent">
               <div className="w-[42px] h-[42px] rounded-[8px] bg-[#E4F4E7] flex items-center justify-center text-[#148943] flex-shrink-0">

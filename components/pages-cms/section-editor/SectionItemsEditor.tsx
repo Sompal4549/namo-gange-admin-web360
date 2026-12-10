@@ -219,12 +219,12 @@ export function SectionItemsEditor({
             delete itemToEdit.features;
 
             const defaultIcons = [
-              "/uploads/icons/11og.webp",
-              "/uploads/icons/12og.webp",
-              "/uploads/icons/13og.webp",
-              "/uploads/icons/14og.webp",
-              "/uploads/icons/15og.webp",
-              "/uploads/icons/i6.png",
+              "/images/gallery-annadaan.jpg",
+              "/images/gallery-gaushala.jpg",
+              "/images/gallery-events.jpg",
+              "/images/gallery-g1.jpg",
+              "/images/gallery-g2.jpg",
+              "/images/gallery-activity.jpg",
             ];
             const defaultDescs = [
               "Meet thousands of qualified buyers, importers, distributors and decision-makers from around the world.",
@@ -264,12 +264,12 @@ export function SectionItemsEditor({
             delete itemToEdit.img;
             delete itemToEdit.desc;
             const defaultImgs = [
-              "/uploads/icons/v1og.png",
-              "/uploads/icons/v2og.png",
-              "/uploads/icons/v3og.png",
-              "/uploads/icons/v4og.png",
-              "/uploads/icons/v5og.png",
-              "/uploads/icons/v6og.png",
+              "/images/people-1.jpg",
+              "/images/people-2.jpg",
+              "/images/people-3.jpg",
+              "/images/people-4.jpg",
+              "/images/people-5.jpg",
+              "/images/people-6.jpg",
             ];
             if (!itemToEdit.image) {
               itemToEdit.image = item.img || item.image || defaultImgs[index % defaultImgs.length];
@@ -287,20 +287,20 @@ export function SectionItemsEditor({
             delete itemToEdit.desc;
             delete itemToEdit.description;
             const defaultBgImgs = [
-              "/uploads/icons/x1.webp",
-              "/uploads/icons/x2.webp",
-              "/uploads/icons/x3.webp",
-              "/uploads/icons/x4.webp",
-              "/uploads/icons/x5.webp",
-              "/uploads/icons/x6.webp",
+              "/icons/x1.png",
+              "/icons/x2.png",
+              "/icons/x3.png",
+              "/images/gallery-a1.jpg",
+              "/images/gallery-a2.jpg",
+              "/images/gallery-activity.jpg",
             ];
             const defaultIconImgs = [
-              "/uploads/icons/x1og.png",
-              "/uploads/icons/x2og.png",
-              "/uploads/icons/x3og.png",
-              "/uploads/icons/x4og.png",
-              "/uploads/icons/x5og.png",
-              "/uploads/icons/x6og.png",
+              "/images/hero-photo-01.jpg",
+              "/images/hero-photo-02.jpg",
+              "/images/hero-photo-03.jpg",
+              "/images/hero-photo-04.jpg",
+              "/images/hero-photo-05.jpg",
+              "/images/ganga-scene.jpg",
             ];
             if (!itemToEdit.iconImage) {
               itemToEdit.iconImage = item.iconImage || item.iconImg || defaultIconImgs[index % defaultIconImgs.length];
@@ -317,12 +317,12 @@ export function SectionItemsEditor({
             delete itemToEdit.icon;
             delete itemToEdit.iconKey;
             const galDefaultImgs = [
-              "/uploads/icons/gal1.png",
-              "/uploads/icons/gal2.png",
-              "/uploads/icons/gal3.png",
-              "/uploads/icons/gal4.png",
-              "/uploads/icons/gal5.png",
-              "/uploads/icons/gal6.png",
+              "/images/gallery-g1.jpg",
+              "/images/gallery-g2.jpg",
+              "/images/gallery-a1.jpg",
+              "/images/gallery-a2.jpg",
+              "/images/gallery-activity.jpg",
+              "/images/gallery-events.jpg",
             ];
             if (!itemToEdit.image) {
               itemToEdit.image = item.image || galDefaultImgs[index % galDefaultImgs.length];
@@ -517,39 +517,39 @@ export function SectionItemsEditor({
                                 ? `/uploads/icons/x${(index % 4) + 1}.png`
                                 : sectionId === "reasons-to-exhibit"
                                   ? [
-                                      "/uploads/icons/11og.webp",
-                                      "/uploads/icons/12og.webp",
-                                      "/uploads/icons/13og.webp",
-                                      "/uploads/icons/14og.webp",
-                                      "/uploads/icons/15og.webp",
-                                      "/uploads/icons/i6.png",
+                                      "/images/gallery-annadaan.jpg",
+                                      "/images/gallery-gaushala.jpg",
+                                      "/images/gallery-events.jpg",
+                                      "/images/gallery-g1.jpg",
+                                      "/images/gallery-g2.jpg",
+                                      "/images/gallery-activity.jpg",
                                     ][index % 6]
                                   : sectionId === "why-visit-matters"
                                     ? [
-                                        "/uploads/icons/v1og.png",
-                                        "/uploads/icons/v2og.png",
-                                        "/uploads/icons/v3og.png",
-                                        "/uploads/icons/v4og.png",
-                                        "/uploads/icons/v5og.png",
-                                        "/uploads/icons/v6og.png",
+                                        "/images/people-1.jpg",
+                                        "/images/people-2.jpg",
+                                        "/images/people-3.jpg",
+                                        "/images/people-4.jpg",
+                                        "/images/people-5.jpg",
+                                        "/images/people-6.jpg",
                                       ][index % 6]
                                     : sectionId === "industry-segments"
                                       ? key === "iconImage"
                                         ? [
-                                            "/uploads/icons/x1og.png",
-                                            "/uploads/icons/x2og.png",
-                                            "/uploads/icons/x3og.png",
-                                            "/uploads/icons/x4og.png",
-                                            "/uploads/icons/x5og.png",
-                                            "/uploads/icons/x6og.png",
+                                            "/images/hero-photo-01.jpg",
+                                            "/images/hero-photo-02.jpg",
+                                            "/images/hero-photo-03.jpg",
+                                            "/images/hero-photo-04.jpg",
+                                            "/images/hero-photo-05.jpg",
+                                            "/images/ganga-scene.jpg",
                                           ][index % 6]
                                         : [
-                                            "/uploads/icons/x1.webp",
-                                            "/uploads/icons/x2.webp",
-                                            "/uploads/icons/x3.webp",
-                                            "/uploads/icons/x4.webp",
-                                            "/uploads/icons/x5.webp",
-                                            "/uploads/icons/x6.webp",
+                                            "/icons/x1.png",
+                                            "/icons/x2.png",
+                                            "/icons/x3.png",
+                                            "/images/gallery-a1.jpg",
+                                            "/images/gallery-a2.jpg",
+                                            "/images/gallery-activity.jpg",
                                           ][index % 6]
                                       : undefined
                             }

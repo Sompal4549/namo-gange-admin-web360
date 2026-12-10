@@ -88,7 +88,7 @@ export default function ApplicationSentModal({ isOpen, onClose, candidate, recip
 
             {/* Right Graphic */}
             <div className="absolute right-[-20px] top-[-30px] bottom-[-20px] w-[60%] flex justify-end z-0 pointer-events-none">
-              <img src="/apli_fo.png" alt="Application Sent" className="w-full h-full object-contain object-right" />
+              <img src="/images/people-2.jpg" alt="Application Sent" className="w-full h-full object-contain object-right" />
             </div>
           </div>
 

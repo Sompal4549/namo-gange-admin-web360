@@ -268,7 +268,7 @@ export default function ResultMessagesTab({
         <div
           className="flex-1 bg-white rounded-[6px] border border-[#E1E6EC] overflow-hidden relative bg-no-repeat"
           style={{
-            backgroundImage: "url('/apli_f.png')",
+            backgroundImage: "url('/images/people-1.jpg')",
             backgroundPosition: "right center",
             backgroundSize: "contain",
           }}
@@ -365,7 +365,7 @@ export default function ResultMessagesTab({
             {messages && preview && (
               <div className="bg-[#F4FAF6] border border-[#DFF0E6] rounded-[6px] p-[12px] flex items-center gap-[12px]">
                 <div className="w-[110px] flex-shrink-0">
-                  <img src="/hr.png" alt="Graphic" className="w-full h-auto object-contain" />
+                  <img src="/images/people-4.jpg" alt="Graphic" className="w-full h-auto object-contain" />
                 </div>
                 <div className="flex-1 flex flex-col justify-center min-w-0">
                   {!preview.active && (

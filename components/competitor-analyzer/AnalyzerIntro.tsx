@@ -23,7 +23,7 @@ export function AnalyzerIntro({ aiReady }: { aiReady: boolean }) {
           </div>
         </div>
         <figure className="min-w-0 px-3 pb-2 md:p-3">
-          <Image src="/images/competitor-analyzer/evidence-workflow.png" alt="Illustration of four stages: reading websites, verifying page quotes, comparing websites and preparing an action checklist" width={2172} height={724} sizes="(max-width: 768px) 100vw, 50vw" className="h-auto w-full mix-blend-multiply" preload />
+          <Image src="/images/gallery-g2.jpg" alt="Illustration of four stages: reading websites, verifying page quotes, comparing websites and preparing an action checklist" width={2172} height={724} sizes="(max-width: 768px) 100vw, 50vw" className="h-auto w-full mix-blend-multiply" preload />
           <figcaption className="mt-1 text-center text-[9px] uppercase tracking-widest text-[#829083]">The process, illustrated · your reports use real page evidence</figcaption>
         </figure>
       </div>
@@ -39,7 +39,7 @@ export function ChartReadingGuide() {
     <details className="group overflow-hidden rounded-2xl border border-[#e1e7e3] bg-[#f7f7f1]">
       <summary className="flex cursor-pointer list-none items-center justify-between gap-2 p-3 text-xs font-semibold text-[#32543f]"><span className="flex items-center gap-2"><BookOpen size={15} /> A quick guide to reading this report</span><span className="text-lg font-normal text-slate-400 group-open:rotate-45">+</span></summary>
       <div className="grid gap-1 border-t border-[#e3e7dc] p-1 md:grid-cols-[220px_1fr]">
-        <Image src="/images/competitor-analyzer/chart-reading-guide.png" alt="Illustration of a radar chart, comparison bars and a verified source document" width={1536} height={1024} sizes="220px" className="h-36 w-full rounded-xl object-contain mix-blend-multiply" />
+        <Image src="/images/gallery-g1.jpg" alt="Illustration of a radar chart, comparison bars and a verified source document" width={1536} height={1024} sizes="220px" className="h-36 w-full rounded-xl object-contain mix-blend-multiply" />
         <div className="grid content-center gap-1 p-3 sm:grid-cols-3">
           {[['01 / Compare the shape', 'The radar shows website strengths by area. A missing score means insufficient evidence, not zero.'], ['02 / Read the difference', 'Bars compare the same metric on a 0–100 scale. Colours always follow the same website.'], ['03 / Open the proof', 'Head-to-head quotes link to their source pages. A higher website score is not proof of better real-world service.']].map(([title, detail]) => <div key={title} className="rounded-xl bg-white/70 p-3"><p className="mb-1 text-xs font-semibold text-[#31533d]">{title}</p><p className="text-[11px] leading-relaxed text-slate-500">{detail}</p></div>)}
         </div>

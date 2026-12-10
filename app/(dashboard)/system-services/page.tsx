@@ -694,7 +694,7 @@ export default function SystemServicesPage() {
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#F7F5F1] px-6 pb-24 pt-2 text-[13px] capitalize leading-[1.45] text-[#261B15] antialiased max-[820px]:px-3.5 max-[820px]:pb-20 max-[820px]:pt-[18px]">
-      <div className="pointer-events-none absolute inset-0 bg-[url('/assets/login/loginnew.png')] bg-cover bg-center bg-no-repeat" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-0 bg-[url('/assets/login/namo-gange-login-bg.png')] bg-cover bg-center bg-no-repeat" aria-hidden="true" />
       <div className="relative z-10 mx-auto max-w-[1240px]">
         <SystemServicesHeader reminderDisabled={!settings} onReminderDefaults={() => setAlertOpen(true)} onAddService={openAdd} />
 

@@ -3994,7 +3994,7 @@ export default function DashboardPage() {
             className="pointer-events-none absolute bottom-0 right-0 z-0 h-full w-[370px] bg-no-repeat"
             style={{
               backgroundImage:
-                'url("/assets/footer-namo-gange-scene.png")',
+                'url("/images/ganga-scene.jpg")',
 
               backgroundSize:
                 "370px 64px",

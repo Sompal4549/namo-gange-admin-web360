@@ -35,7 +35,7 @@ export default function HRWorkflowTab() {
         <div 
           className="flex-1 bg-white rounded-[6px] border border-[#E1E6EC] overflow-hidden relative bg-no-repeat"
           style={{
-            backgroundImage: "url('/apli_f.png')",
+            backgroundImage: "url('/images/people-1.jpg')",
             backgroundPosition: "right center",
             backgroundSize: "contain",
           }}
@@ -256,7 +256,7 @@ export default function HRWorkflowTab() {
 
             <div className="bg-white border border-[#E1E6EC] rounded-[6px] p-[12px] flex-1 flex gap-[12px] shadow-sm">
               <div className="w-[100px] flex-shrink-0">
-                <img src="/hr.png" alt="Graphic" className="w-full h-auto object-contain" />
+                <img src="/images/people-4.jpg" alt="Graphic" className="w-full h-auto object-contain" />
               </div>
               <div className="flex-1 flex flex-col justify-center">
                 <h3 className="text-[12px] font-black text-[#148943] mb-[4px]">Great News!</h3>

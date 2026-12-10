@@ -76,7 +76,7 @@ export function Select<T extends string>({
 }
 
 /** Same Namo Gange Trust lotus as the website chatbot (frontend/public/images/logo-mark.png) */
-export const LOGO = "/sarthi-logo.png";
+export const LOGO = "/namo-gange-logo.png";
 
 export const BotAvatar = ({ size = 34 }: { size?: number }) => (
   <span
