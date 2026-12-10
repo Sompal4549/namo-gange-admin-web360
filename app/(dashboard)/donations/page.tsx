@@ -673,7 +673,7 @@ export default function DonationsPage() {
                         {formatInr(d.amount)}
                       </td>
                       <td className="px-[8px] py-[6px] text-[8.5px] font-medium text-[#334155] capitalize">
-                        {d.frequency} · {d.paymentMethod.toUpperCase()}
+                        {d.frequency || "one-time"} · {(d.paymentMethod || "upi").toUpperCase()}
                       </td>
                       <td className="px-[8px] py-[6px] text-[8.5px] font-bold text-[#334155]">
                         {d.phone}
@@ -804,7 +804,7 @@ export default function DonationsPage() {
                 <p className="text-[10px] font-semibold uppercase text-slate-400">Amount & Mode</p>
                 <p className="font-bold text-emerald-700">
                   {formatInr(viewing.amount)} ({viewing.frequency} ·{" "}
-                  {viewing.paymentMethod.toUpperCase()})
+                  {(viewing.paymentMethod || "upi").toUpperCase()})
                 </p>
               </div>
               <div>
